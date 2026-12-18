@@ -7,6 +7,7 @@ using DrovaCoopMod.Systems.World.Patches;
 using Il2CppDrova;
 using Il2CppDrova.GlobalVarSystem;
 using Il2CppDrova.HitSystem;
+using Il2CppDrova.LoadingScreenHandles;
 using Il2CppDrova.Routine;
 using Il2CppDrova.Utilities.LazyLoading;
 using MelonLoader;
@@ -293,6 +294,9 @@ namespace DrovaCoopMod.Systems.World
         /// </summary>
         internal static bool SetGVarsExitPrefix(HitReceiveBhvr_SetGVars __instance, HitTriggerArgs? args)
         {
+            // A world change frees the volume's GVar operations before its exit runs. The game catches that fault in
+            // its own code, but called through this patch it kills the runtime, so the exit is dropped while loading.
+            if (IsWorldChanging()) return false;
             if (_releasing || NoTeammates) return true;
 
             try
@@ -435,6 +439,16 @@ namespace DrovaCoopMod.Systems.World
                     _releasing = false;
                 }
             }
+        }
+
+        /// <summary>
+        /// Between <c>LoadingScreenHandler.Clear</c> at the start of a world change and <c>SetWorldReady</c>. Teleports
+        /// inside a world do not set it.
+        /// </summary>
+        private static bool IsWorldChanging()
+        {
+            LoadingScreenHandler? loading = LoadingScreenHandler.Instance;
+            return loading != null && loading._isProgressing;
         }
 
         private static bool AreAllTeammatesInside(HitReceiveHandler handler)

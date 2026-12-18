@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.3] - 2026-12-18
+### Fixed
+- Loading a save while already in the world no longer crashes the game. Since the game update of 2026-12-18, a player-only trigger volume could be left during the world change. The game's own exit then failed on the volume's already freed data, which the game survives but the mod's hook on that exit did not. The hook now drops exits while a world is loading.
+
 ## [0.4.2] - 2026-11-19
 ### Fixed
 - A teammate's morph creature turns on the kind of creature it wounds on your machine too, as it does on theirs. Creatures that side with it, such as the famished rippers of MageDrova's Silverback, now join the fight they started.
