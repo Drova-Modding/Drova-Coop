@@ -22,7 +22,7 @@
         one players report is the one in the attribute.
     -->
     <PropertyGroup>
-        <Version>0.4.2</Version>
+        <Version>0.4.3</Version>
     </PropertyGroup>
 
     <PropertyGroup>
