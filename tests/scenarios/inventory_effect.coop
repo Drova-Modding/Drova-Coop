@@ -1,0 +1,23 @@
+# The story's one inventory swap (Paper Chase: the rune stone for the ring) reaches only the player whose story it is. The
+# teammate's world follows, their inventory does not. The hook does the game method's work itself, so the swap still has to
+# happen exactly once where the condition is met.
+
+include session.coop
+
+A expect inventoryeffect contains "active=1 met=0 takes=item_paperchasestone_rune:1 gives=item_ring_god:1" timeout=10
+A give item_paperchasestone_rune 1
+B give item_paperchasestone_rune 1
+A setgvar QuestVars_PaperChase GotCleansedTalisman 1
+A setgvar QuestVars_PaperChase GotLeuchtwaldBlessing 1
+A setgvar QuestVars_PaperChase GotMoorlagerhofBlessing 1
+sleep 1
+A expect inventory item_paperchasestone_rune contains ":1"
+
+# The last blessing meets the condition.
+A setgvar QuestVars_PaperChase GotWoodcampBlessing 1
+A expect inventory item_ring_god contains "item_ring_god:1" timeout=5
+A expect inventory item_paperchasestone_rune == none timeout=5
+B expect gvar QuestVars_PaperChase GotWoodcampBlessing == 1 timeout=10
+sleep 2
+B expect inventory item_paperchasestone_rune contains ":1"
+B expect inventory item_ring_god == none

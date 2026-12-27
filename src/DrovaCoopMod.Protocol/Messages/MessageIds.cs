@@ -245,5 +245,8 @@
 
         /// <summary>The host hands a creature's AI to the client it fights, or takes it back.</summary>
         public const ushort EnemyFighter = 85;
+
+        /// <summary>What a mod raised on an enemy it spawned on the host.</summary>
+        public const ushort EnemyBuff = 86;
     }
 }

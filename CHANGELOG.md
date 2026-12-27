@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.4] - 2026-12-27
+### Changed
+- The protocol changed: every player needs this version.
+
+### Fixed
+- Stronger enemies from RandomEvents are as strong for every player and pay everybody the same experience. Only the host met their full strength before.
+- Leaving a trigger volume that only reacts to entering no longer crashes the game, for example when a teleport takes you out of Nemeton. This was also the cause of the crash when loading a save in the world, so the exits dropped since 0.4.3 run again.
+- Trigger volumes that only react to leaving no longer set their story variable on entering as well.
+
 ## [0.4.3] - 2026-12-18
 ### Fixed
 - Loading a save while already in the world no longer crashes the game. Since the game update of 2026-12-18, a player-only trigger volume could be left during the world change. The game's own exit then failed on the volume's already freed data, which the game survives but the mod's hook on that exit did not. The hook now drops exits while a world is loading.

@@ -1,0 +1,26 @@
+# Leaving trigger volumes that only react to entering (Scene_Luts in Nemeton) and reloading in the world: both
+# crashed while the hooks on HitReceiveBhvr_SetGVars let the game's own OnEnter and OnExit run.
+launch A
+A wait ready=1 timeout=240
+A wait saves=separate timeout=20
+A load 1 50
+A wait world=1 timeout=240
+A invincible on
+A tp -2050,-5240
+sleep 4
+A ping
+A tp 44432,20452
+sleep 4
+A ping
+A tp -2050,-5240
+sleep 4
+A load 1 50
+A wait worldready=0 timeout=20
+A wait world=1 timeout=120
+A load 5 0
+A wait worldready=0 timeout=20
+A wait world=1 timeout=120
+A load 1 50
+A wait worldready=0 timeout=20
+A wait world=1 timeout=120
+A ping

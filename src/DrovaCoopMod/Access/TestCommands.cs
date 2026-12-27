@@ -10,6 +10,8 @@ using DrovaCoopMod.Systems.Players;
 using DrovaCoopMod.Systems.Session;
 using DrovaCoopMod.Systems.World;
 using Il2CppDrova;
+using Il2CppDrova.GlobalVarSystem;
+using Il2CppDrova.Items;
 using UnityEngine;
 
 namespace DrovaCoopMod.Access
@@ -134,6 +136,17 @@ namespace DrovaCoopMod.Access
             {
                 RemoteCutscene.ReportCutscene(new CutsceneMessage { Name = name.Trim(), ActionId = 0 });
                 return "reported " + name.Trim();
+            });
+            // How many copies this client gave the buff of the host's enemy.
+            TestAgent.RegisterCommand("enemybuffs", _ => EnemyBuffs.Applied.ToString());
+            // The game's one quest effect that swaps items of the player (Paper Chase): what it takes and gives, and whether its condition holds.
+            TestAgent.RegisterCommand("inventoryeffect", _ =>
+            {
+                static string Items(Il2CppSystem.Collections.Generic.List<ItemStack> stacks) =>
+                    string.Join(",", stacks.ToArray().Select(stack => $"{stack.Item.ReadableId}:{stack.Amount}"));
+                return string.Join(";", Resources.FindObjectsOfTypeAll<GlobalObserverBhvr_ChangePlayerInventory>().Select(effect =>
+                    $"{effect.name} active={(effect.isActiveAndEnabled ? 1 : 0)} met={(effect._conditionModule.CheckCondition() ? 1 : 0)} " +
+                    $"takes={Items(effect._itemsToRemove)} gives={Items(effect._itemsToAdd)} conditions={effect._conditionModule.GlobalConditions.Count}"));
             });
             // The host's revive rule. A saved preference, so a scenario that turns it on turns it off again.
             TestAgent.RegisterCommand("standnear", mode =>

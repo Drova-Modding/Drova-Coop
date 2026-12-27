@@ -1252,6 +1252,20 @@ namespace DrovaCoopMod.Messages.Tests
 
         // A grant switches a creature's AI on over there, so it may not come from an unset field.
         [Fact]
+        public void EnemyBuff_RoundTrips_AndRefusesBrokenFactors()
+        {
+            EnemyBuffMessage buff = new()
+            {
+                NetId = new EnemyNetId(7), DamageFactor = 2f, DamagePoints = 5, ArmourFactor = 1.5f, ArmourPoints = 40, MagicResistanceFactor = 1.25f,
+                MagicResistancePoints = 30, ExperienceFactor = 3f, ExperiencePoints = 20, MoveSpeedFactor = 1.1f, AttackSpeedFactor = 1.2f
+            };
+            Assert.Equal(buff, RoundTrip(buff));
+            Assert.True(buff.IsPlausible());
+            Assert.False((buff with { DamageFactor = 0f }).IsPlausible());
+            Assert.False((buff with { ExperienceFactor = float.NaN }).IsPlausible());
+        }
+
+        [Fact]
         public void EnemyFighter_RoundTripsAndDefaultsToNotYours()
         {
             EnemyFighterMessage granted = RoundTrip(new EnemyFighterMessage { NetId = new EnemyNetId(13), Yours = true });
