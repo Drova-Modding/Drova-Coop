@@ -7,7 +7,7 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md). Thanks to the p
 
 ## Requirements
 
-- The Modding API 0.8.0 or later: `Mods/Drova_Modding_API.dll` and `UserLibs/LiteNetLib.dll`, both in
+- The Modding API 0.11.0 or later: `Mods/Drova_Modding_API.dll` and `UserLibs/LiteNetLib.dll`, both in
   `Modding_API.zip` on the [API releases](https://github.com/Drova-Modding/Drova-Modding-API/releases).
   With an older API build without networking the mod stays idle and says why.
 - For online play, the Steam copy of the game, or a forwarded UDP port on the host. On one local network
@@ -199,7 +199,7 @@ For players who only want to fight each other, for example from saves in differe
 
 ## Troubleshooting
 
-- Mod does nothing: install Modding API 0.8.0 or later, including `UserLibs/LiteNetLib.dll`. The log says why.
+- Mod does nothing: install Modding API 0.11.0 or later, including `UserLibs/LiteNetLib.dll`. The log says why.
 - Cannot join: check the address and port, the mod version, and the host's firewall.
 - Quest out of sync: run `coop_resync`, or `coop_resync deep`.
 - Something not syncing: run `coop_status` and include its output in the bug report.
