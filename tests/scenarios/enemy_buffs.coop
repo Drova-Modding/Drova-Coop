@@ -1,0 +1,30 @@
+# An enemy a mod buffed on the host is as strong on the teammate's machine: damage, armour, magic resistance and what the
+# kill pays. Its health travels on its own channel. The buff doubles the damage, so 0x2 stands for a buffed copy.
+
+include session.coop
+A invincible on
+B invincible on
+A tp -2050,-5240
+B tp -2030,-5240
+A expect incombat == 0 timeout=20
+
+A bandit SwordShield 80 0 boost
+A expect stats Template_Human_NPC contains "physical=0x2" timeout=20
+A expect stats Template_Human_NPC contains "magicres=30"
+B expect enemybuffs == 1 timeout=20
+B expect stats Bandit contains "physical=0x2" timeout=5
+B expect stats Bandit contains "magicres=30"
+
+# Repeated every second, but it counts once.
+sleep 3
+B expect enemybuffs == 1
+B expect stats Bandit contains "physical=0x2"
+
+# The teammate kills it: both are paid the raised experience.
+A xpgain mark
+B xpgain mark
+B tpnear Bandit 40 0
+B hit Bandit 99999 pure
+B expect xpgain >= 300 timeout=10
+B state
+A expect xpgain == $B.xpgain timeout=10

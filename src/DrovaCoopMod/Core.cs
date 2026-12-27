@@ -106,6 +106,8 @@ namespace DrovaCoopMod
             // Before the damage appliers, so a blow lands where the host says the body is.
             new RemoteEnemies(),
 
+            new EnemyBuffs(),
+
             // Health before death, so a death is not undone by a figure arriving with it.
             new RemoteEnemyHealth(),
 

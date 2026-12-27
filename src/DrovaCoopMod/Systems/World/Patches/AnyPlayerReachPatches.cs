@@ -21,10 +21,25 @@ namespace DrovaCoopMod.Systems.World.Patches
             => AnyPlayerReach.PlayerAwayPrefix(__instance);
 
         internal static bool SetGVarsExitPrefix(HitReceiveBhvr_SetGVars __instance, HitTriggerArgs args)
-            => AnyPlayerReach.SetGVarsExitPrefix(__instance, args);
+        {
+            if (AnyPlayerReach.SetGVarsExitPrefix(__instance, args)) Write(__instance, AHitReceiveBhvr.When.OnExit);
+            return false;
+        }
 
         internal static bool SetGVarsEnterPrefix(HitReceiveBhvr_SetGVars __instance, HitTriggerArgs args)
-            => AnyPlayerReach.SetGVarsEnterPrefix(__instance, args);
+        {
+            if (AnyPlayerReach.SetGVarsEnterPrefix(__instance, args)) Write(__instance, AHitReceiveBhvr.When.OnEnter);
+            return false;
+        }
+
+        /// <summary>
+        /// All that the game's OnEnter and OnExit do. They must never run behind a hook: they start with a short jump, which the
+        /// hook copies with a wrong target. A volume without the flag then writes anyway or crashes the game.
+        /// </summary>
+        private static void Write(HitReceiveBhvr_SetGVars bhvr, AHitReceiveBhvr.When when)
+        {
+            if (AHitReceiveBhvr.HasFlag(bhvr._when, when)) bhvr.TriggerVariable();
+        }
 
         internal static bool HitOncePrefix(HitFilter_HitOnce_Save __instance)
             => AnyPlayerReach.HitOncePrefix(__instance);
